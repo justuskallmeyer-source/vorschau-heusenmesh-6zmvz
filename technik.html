@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technik · HeusenMESH</title>
+<meta name="description" content="Geräte, Anleitungen und der Vergleich von Meshcore und Meshtastic.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="HeusenMESH · Notfunk für Heusenstamm und Rembrücken">
+<meta property="og:description" content="Textnachrichten per Funk, auch wenn Strom, Handynetz und Internet ausfallen.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#14212B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="sr sr-focus" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf is-fest" data-kopf>
+  <div class="wrap kopf-in">
+    <a class="kopf-logo" href="./" aria-label="HeusenMESH Startseite">
+      <img class="logo-hell" src="img/logo-weiss.svg" alt="HeusenMESH" width="220" height="36">
+      <img class="logo-dunkel" src="img/logo.svg" alt="" width="220" height="36" aria-hidden="true">
+    </a>
+    <nav class="kopf-nav" id="nav" aria-label="Hauptnavigation">
+      <a href="./#so-funktioniert-es">So funktioniert es</a>
+      <a href="./#loslegen">Loslegen</a>
+      <a href="./#standorte">Standorte</a>
+      <a href="./#aktuelles">Aktuelles</a>
+      <a href="./#ueber-uns">Über uns</a>
+      <a href="./#fragen">Fragen</a>
+      <a class="btn btn-orange kopf-cta" href="./#mitmachen">Mitmachen</a>
+    </nav>
+    <button class="kopf-toggle" type="button" aria-controls="nav" aria-expanded="false" data-toggle><span></span><span></span><span class="sr">Menü</span></button>
+  </div>
+</header>
+
+<main id="inhalt">
+<section class="seite-kopf">
+  <div class="wrap"><h1 class="titel">Technik</h1><p>Geräte, Anleitungen und warum wir auf Meshcore setzen. Für den Einstieg reicht die Startseite, hier geht es etwas tiefer.</p></div>
+</section>
+<section class="abschnitt">
+  <div class="wrap raster">
+    <h2 class="titel titel-klein">Empfohlene Geräte</h2>
+    <div class="text">
+      <dl class="tabelle">
+        <div><dt>Repeater</dt><dd><a href="https://www.seeedstudio.com/SenseCAP-Solar-Node-P1-for-Meshtastic-LoRa-p-6425.html" rel="noopener" target="_blank">SeeedStudio SenseCAP Solar Node P1</a>. Sehr kompakt, etwa 600 Gramm, mit Solarmodul und eingebauten Akkus. Er wird an Masten oder Geländern montiert und sollte nach Süden ausgerichtet sein.</dd></div>
+        <div><dt>Funkgerät (Companion)</dt><dd><a href="https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-Meshtastic-p-5913.html" rel="noopener" target="_blank">SeeedStudio SenseCAP Card Tracker T1000&#8209;E</a> im Scheckkartenformat oder <a href="https://www.seeedstudio.com/Violet-Wio-Tracker-L1-Pro-for-Meshtastic-p-6926.html" rel="noopener" target="_blank">Wio Tracker L1 Pro</a>.</dd></div>
+        <div><dt>Apps</dt><dd>Meshcore für <a href="https://apps.apple.com/de/app/meshcore/id6742354151" rel="noopener" target="_blank">iPhone</a> und <a href="https://play.google.com/store/apps/details?id=com.liamcottle.meshcore.android" rel="noopener" target="_blank">Android</a>.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="wrap raster raster-2">
+    <h2 class="titel titel-klein">Anleitungen und Werkzeuge</h2>
+    <div class="text">
+      <ul class="linkliste">
+        <li><a href="https://flasher.meshcore.io/" rel="noopener" target="_blank"><strong>Meshcore Flasher</strong> Firmware direkt im Browser aufspielen</a></li>
+        <li><a href="https://hansemesh.de/anleitungen/firmware-flashen/" rel="noopener" target="_blank"><strong>Firmware flashen</strong> Schritt für Schritt erklärt</a></li>
+        <li><a href="https://hansemesh.de/anleitungen/t1000-e/" rel="noopener" target="_blank"><strong>SenseCAP T1000&#8209;E</strong> flashen und einrichten</a></li>
+        <li><a href="https://hansemesh.de/anleitungen/einstellungen-deutschland/" rel="noopener" target="_blank"><strong>Einstellungen für Deutschland</strong> Frequenz und Parameter</a></li>
+        <li><a href="https://hansemesh.de/anleitungen/regionen-scopes/" rel="noopener" target="_blank"><strong>Regionen und Scopes</strong> einfach erklärt</a></li>
+        <li><a href="https://meshcore-analyzer.eu/" rel="noopener" target="_blank"><strong>Meshcore Analyzer</strong> Netzwerk und Statistiken</a></li>
+        <li><a href="https://map.kiekr.app/" rel="noopener" target="_blank"><strong>KieKr</strong> Karten und Analysen</a></li>
+      </ul>
+      <p class="hinweis">Danke an die HanseMESH Community für die Anleitungen.</p>
+    </div>
+  </div>
+</section>
+<section class="abschnitt abschnitt-grau" id="vergleich">
+  <div class="wrap raster">
+    <h2 class="titel">Meshcore und Meshtastic im Vergleich</h2>
+    <div class="text">
+      <p class="gross">Beide Systeme funken mit günstiger LoRa Hardware und verschlüsseln Nachrichten. Unter der Haube arbeiten sie aber sehr verschieden.</p>
+      <div class="tabelle-scroll">
+        <table class="vergleich">
+          <thead><tr><th></th><th>Meshtastic</th><th>Meshcore</th></tr></thead>
+          <tbody>
+            <tr><th>Internet</th><td>Lässt sich leicht mit Internetdiensten koppeln (MQTT), Apps laden Karten online nach</td><td>Reines Funknetz, kommt ohne Brücken ins Internet aus</td></tr>
+            <tr><th>Weiterleitung</th><td>Jedes Gerät wiederholt fast alles (Flutung), meist 3 bis 7 Sprünge</td><td>Feste Rollen: nur Repeater leiten weiter, bis zu 64 Sprünge</td></tr>
+            <tr><th>Viele Teilnehmer</th><td>Funkkanal wird schnell voll, Kollisionen nehmen zu</td><td>Bleibt ruhig und effizient</td></tr>
+            <tr><th>Verschlüsselung</th><td>AES, abschaltbar für den Amateurfunk</td><td>Immer verschlüsselt, Betrieb im freien 868&nbsp;MHz Band</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="titel-klein">Abhängigkeit vom Internet</h3>
+      <p>Meshtastic wird als autarkes Funknetz beworben, ist in der Praxis aber oft eng mit dem Internet verflochten: Funkpakete laufen über MQTT Broker, die Apps laden Karten und Höhendaten live nach. Fällt im Ernstfall das Internet aus, verliert ein solches Netz einen Teil seiner Stärke. Die Verbindung von Funk und Internet öffnet außerdem Angriffswege von außen. Meshcore wurde von Anfang an als eigenständiges Funksystem gebaut.</p>
+      <h3 class="titel-klein">Flutung oder feste Rollen</h3>
+      <p>Bei Meshtastic wiederholt jeder Knoten eine neue Nachricht einfach weiter. Das ist unkompliziert, erzeugt aber bei vielen Teilnehmern viel Funkverkehr im ohnehin langsamen LoRa Spektrum. Meshcore legt beim Aufspielen fest, ob ein Gerät Companion (Endgerät am Handy, leitet nichts weiter), Repeater (reine Infrastruktur) oder Room Server ist. So stören schlecht platzierte Nutzergeräte das Netz nicht, und geplante Netze für ganze Städte und Regionen werden möglich.</p>
+      <h3 class="titel-klein">Verschlüsselung und Recht</h3>
+      <p>Im Amateurfunk muss in Deutschland unverschlüsselt gefunkt werden. Meshtastic bietet dafür einen Schalter. Meshcore ist immer verschlüsselt und nutzt deshalb das ISM Band um 868&nbsp;MHz, das ohne Anmeldung und Gebühren genutzt werden darf, unter Einhaltung der dortigen Vorgaben für Leistung und Sendezeit.</p>
+      <h3 class="titel-klein">Fazit</h3>
+      <p>Meshtastic eignet sich für schnelle, lockere Netze im Freundeskreis und bietet eine riesige Auswahl an Hardware. Für ein geplantes, robustes Netz, das auch ohne Internet und unter Last diszipliniert funktioniert, ist Meshcore der aufgeräumtere Ansatz. Deshalb setzt HeusenMESH auf Meshcore.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss-in">
+    <img src="img/logo-weiss.svg" alt="HeusenMESH" width="200" height="33" loading="lazy">
+    <p>Interessengemeinschaft HeusenMESH<br>Notfunk für Heusenstamm und Rembrücken</p>
+    <nav class="fuss-nav" aria-label="Fußnavigation">
+      <a href="technik.html">Technik</a>
+      <a href="./#mitmachen">Kontakt</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="impressum.html#datenschutz">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>

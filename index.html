@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeusenMESH · Notfunk für Heusenstamm und Rembrücken</title>
+<meta name="description" content="HeusenMESH ist ein ehrenamtliches Notfunknetz für Heusenstamm und Rembrücken. Textnachrichten per Funk, auch wenn Strom, Handynetz und Internet ausfallen.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="HeusenMESH · Notfunk für Heusenstamm und Rembrücken">
+<meta property="og:description" content="Textnachrichten per Funk, auch wenn Strom, Handynetz und Internet ausfallen.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#14212B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="sr sr-focus" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf-in">
+    <a class="kopf-logo" href="./" aria-label="HeusenMESH Startseite">
+      <img class="logo-hell" src="img/logo-weiss.svg" alt="HeusenMESH" width="220" height="36">
+      <img class="logo-dunkel" src="img/logo.svg" alt="" width="220" height="36" aria-hidden="true">
+    </a>
+    <nav class="kopf-nav" id="nav" aria-label="Hauptnavigation">
+      <a href="#so-funktioniert-es">So funktioniert es</a>
+      <a href="#loslegen">Loslegen</a>
+      <a href="#standorte">Standorte</a>
+      <a href="#aktuelles">Aktuelles</a>
+      <a href="#ueber-uns">Über uns</a>
+      <a href="#fragen">Fragen</a>
+      <a class="btn btn-orange kopf-cta" href="#mitmachen">Mitmachen</a>
+    </nav>
+    <button class="kopf-toggle" type="button" aria-controls="nav" aria-expanded="false" data-toggle><span></span><span></span><span class="sr">Menü</span></button>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<!-- Scroll-Hero: gepinnte Bildfolge aus dem Higgsfield-Video (js/hero.js) -->
+<section class="hero" data-hero data-n="97" data-nm="97" aria-label="Eine Geschichte in vier Schritten: Hochwasser, Nachricht per Funk, Weiterleitung über Repeater, Rettung">
+  <div class="hero-stage">
+    <img class="hero-poster" data-poster src="frames/d/f_001.webp" alt="Überflutete Siedlung mit roten Ziegeldächern. Eine Familie sitzt auf dem Dachfirst, im Hintergrund ein Hochhaus mit Repeater und Solarmodul.">
+    <canvas class="hero-canvas" data-canvas aria-hidden="true"></canvas>
+    <div class="hero-shade"></div>
+
+    <div class="hero-bubble" data-bubble="1" aria-hidden="true">
+      <span class="bubble-von">Familie R. · #heusenstamm</span>
+      <span class="bubble-text">Wir sind zu dritt auf dem Dach, Lindenstraße 12. Alle unverletzt, wir brauchen Hilfe.</span>
+      <span class="bubble-meta">gesendet über HeusenMESH</span>
+    </div>
+    <div class="hero-bubble hero-bubble-antwort" data-bubble="2" aria-hidden="true">
+      <span class="bubble-von">Nachbar vom Hang · #heusenstamm</span>
+      <span class="bubble-text">Gelesen. Feuerwehr ist informiert, der Hubschrauber kommt zu euch.</span>
+    </div>
+
+    <div class="hero-copy">
+      <div class="wrap hero-copy-in">
+        <div class="hero-intro" data-step="0">
+          <h1 class="hero-title">Notfunk für Heusenstamm und&nbsp;Rembrücken</h1>
+          <p class="hero-lead">HeusenMESH verschickt Textnachrichten per Funk. Auch dann, wenn Strom, Handynetz und Internet ausfallen.</p>
+          <p class="hero-scroll" aria-hidden="true">Scrollen Sie weiter, um zu sehen, wie es funktioniert</p>
+        </div>
+        <ol class="hero-steps">
+          <li data-step="1"><span class="step-lage">Kein Netz</span><span>Hochwasser. Der Strom ist weg, das Handy zeigt „Kein Netz“. Anrufen geht nicht mehr.</span></li>
+          <li data-step="2"><span class="step-lage">Nachricht per Funk</span><span>Über ein kleines Funkgerät am Handy schreibt die Familie trotzdem eine Nachricht.</span></li>
+          <li data-step="3"><span class="step-lage">Von Dach zu Dach</span><span>Ein Repeater auf dem Hochhaus empfängt sie und reicht sie weiter, durch ganz Heusenstamm und die Region.</span></li>
+          <li data-step="4"><span class="step-lage">Hilfe kommt an</span><span>Ein Nachbar liest mit und gibt den Standort an die Feuerwehr. Die Hilfe weiß, wohin.</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="hero-note">Szene mit KI erstellt</p>
+  </div>
+</section>
+
+<!-- Was ist HeusenMESH -->
+<section class="abschnitt" id="was-ist-das">
+  <div class="wrap raster">
+    <h2 class="titel">Was ist HeusenMESH?</h2>
+    <div class="text">
+      <p class="gross">Ein eigenes kleines Funknetz für Textnachrichten, nur für den Fall, dass alles andere ausfällt.</p>
+      <p>Bei einem langen Stromausfall, bei Hochwasser oder nach einem Angriff auf die Netze sind Handy, Festnetz und Internet oft schnell tot. Dann weiß niemand, wie es den Eltern geht, wer Hilfe braucht oder wo es Trinkwasser gibt.</p>
+      <p>HeusenMESH funktioniert unabhängig davon. Funkstationen auf hohen Dächern versorgen sich mit Solarstrom und Akku selbst und reichen Nachrichten von Station zu Station weiter. Sie schreiben wie in WhatsApp, nur eben per Funk.</p>
+      <dl class="fakten">
+        <div><dt>Funktioniert ohne</dt><dd>Stromnetz, Handynetz und Internet</dd></div>
+        <div><dt>Sie brauchen</dt><dd>Ihr Handy, eine kostenlose App und ein kleines Funkgerät für etwa 10 bis 40 Euro</dd></div>
+        <div><dt>Reichweite</dt><dd>Ganz Heusenstamm und Rembrücken, verbunden mit rund 25 Repeatern im Rhein&#8209;Main&#8209;Gebiet</dd></div>
+        <div><dt>Betrieb</dt><dd>Ehrenamtlich, nicht kommerziell, offen für alle</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- Warum das wichtig wird -->
+<section class="band band-dunkel" id="warum">
+  <figure class="band-bild">
+    <img src="img/blackout-1200.webp" srcset="img/blackout-1200.webp 1200w, img/blackout.webp 2400w" sizes="(min-width: 900px) 55vw, 100vw" alt="Nächtliche Wohnstraße im Winter ohne Strom. Nur Kerzen in einzelnen Fenstern, eine Frau schaut auf ihr Handy." loading="lazy" width="2400" height="1339">
+    <figcaption>Szene mit KI erstellt</figcaption>
+  </figure>
+  <div class="band-text">
+    <h2 class="titel">Warum das in den nächsten Jahren wichtig wird</h2>
+    <p>Starkregen, Hochwasser und lange Stromausfälle werden häufiger. Dazu kommen Angriffe auf Strom und Datennetze. Als im Ahrtal 2021 das Wasser kam, fielen Strom, Festnetz und Mobilfunk gleichzeitig aus, teils für Tage.</p>
+    <p>Viele Mobilfunkmasten halten ohne Strom nur kurze Zeit durch. Danach bleibt das Handy stumm, genau dann, wenn man es am dringendsten braucht.</p>
+    <p>Ein Funknetz, das vor Ort gebaut ist und sich selbst mit Strom versorgt, schließt diese Lücke. Je mehr Menschen in Heusenstamm mitmachen, desto dichter und sicherer wird es.</p>
+  </div>
+</section>
+
+<!-- So funktioniert es -->
+<section class="abschnitt" id="so-funktioniert-es">
+  <div class="wrap">
+    <div class="raster">
+      <h2 class="titel">So funktioniert es</h2>
+      <p class="gross einleitung">Zwei einfache Bausteine reichen: ein kleines Funkgerät bei Ihnen und Repeater auf hohen Gebäuden.</p>
+    </div>
+
+    <figure class="schema" aria-label="Schema: Handy und Funkgerät senden an einen Repeater auf dem Hochhaus, der die Nachricht an weitere Repeater und andere Menschen weitergibt.">
+      <svg viewBox="0 0 1200 300" role="img" aria-hidden="true" data-schema>
+        <defs>
+          <marker id="pf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E8590C"/></marker>
+        </defs>
+        <!-- Boden -->
+        <line x1="0" y1="270" x2="1200" y2="270" stroke="#C9CDD1" stroke-width="2"/>
+        <!-- Haus links mit Person -->
+        <g class="sch-haus">
+          <path d="M70 270V200L135 155L200 200V270" fill="none" stroke="#14212B" stroke-width="3"/>
+          <rect x="118" y="222" width="34" height="48" fill="none" stroke="#14212B" stroke-width="3"/>
+          <rect x="210" y="214" width="26" height="44" rx="5" fill="#14212B"/>
+          <rect x="216" y="220" width="14" height="26" rx="2" fill="#FFFFFF"/>
+          <rect x="244" y="240" width="22" height="16" rx="3" fill="#FFFFFF" stroke="#14212B" stroke-width="3"/>
+          <circle cx="262" cy="244" r="2.5" fill="#2F9E44"/>
+          <path d="M236 236Q240 232 244 236" fill="none" stroke="#5B6770" stroke-width="2" stroke-dasharray="3 3"/>
+        </g>
+        <!-- Hochhaus mit Repeater -->
+        <g class="sch-hochhaus">
+          <rect x="520" y="70" width="110" height="200" fill="none" stroke="#14212B" stroke-width="3"/>
+          <g stroke="#C9CDD1" stroke-width="2">
+            <line x1="540" y1="100" x2="610" y2="100"/><line x1="540" y1="130" x2="610" y2="130"/><line x1="540" y1="160" x2="610" y2="160"/>
+            <line x1="540" y1="190" x2="610" y2="190"/><line x1="540" y1="220" x2="610" y2="220"/><line x1="540" y1="250" x2="610" y2="250"/>
+          </g>
+          <line x1="600" y1="70" x2="600" y2="34" stroke="#14212B" stroke-width="3"/>
+          <rect x="578" y="44" width="20" height="16" fill="#14212B" transform="rotate(-20 588 52)"/>
+          <circle cx="600" cy="30" r="7" fill="#E8590C"/>
+        </g>
+        <!-- zweiter Repeater rechts (Berg) -->
+        <g class="sch-berg">
+          <path d="M880 270L980 150L1080 270" fill="none" stroke="#14212B" stroke-width="3"/>
+          <line x1="980" y1="150" x2="980" y2="118" stroke="#14212B" stroke-width="3"/>
+          <circle cx="980" cy="114" r="7" fill="#E8590C"/>
+        </g>
+        <!-- Empfänger rechts -->
+        <g>
+          <rect x="1110" y="214" width="26" height="44" rx="5" fill="#14212B"/>
+          <rect x="1116" y="220" width="14" height="26" rx="2" fill="#FFFFFF"/>
+        </g>
+        <!-- Funkwege -->
+        <path class="sch-weg" d="M266 232Q420 80 592 36" fill="none" stroke="#E8590C" stroke-width="3" stroke-dasharray="8 8" marker-end="url(#pf)"/>
+        <path class="sch-weg" d="M610 34Q800 30 972 108" fill="none" stroke="#E8590C" stroke-width="3" stroke-dasharray="8 8" marker-end="url(#pf)"/>
+        <path class="sch-weg" d="M988 118Q1080 150 1120 206" fill="none" stroke="#E8590C" stroke-width="3" stroke-dasharray="8 8" marker-end="url(#pf)"/>
+      </svg>
+      <figcaption class="schema-legende">
+        <span>Sie mit Handy und Funkgerät</span>
+        <span>Repeater auf dem Hochhaus</span>
+        <span>weitere Repeater, zum Beispiel auf dem Feldberg</span>
+        <span>Empfänger</span>
+      </figcaption>
+    </figure>
+
+    <div class="bausteine">
+      <article class="baustein">
+        <figure class="baustein-bild"><img src="img/companion-1200.webp" srcset="img/companion-1200.webp 1200w, img/companion.webp 2400w" sizes="(min-width: 900px) 50vw, 100vw" alt="Hände halten ein Handy mit Chat, daneben liegt ein kleines weißes Funkgerät mit grüner Leuchte, eine Kerze brennt." loading="lazy" width="2400" height="1610"><figcaption>Szene mit KI erstellt</figcaption></figure>
+        <div class="baustein-text">
+          <h3>Ihr Zugang: das kleine Funkgerät</h3>
+          <p>Handys können diesen Funk nicht selbst empfangen. Dafür gibt es den sogenannten Companion: ein Funkgerät im Format einer Scheckkarte, für etwa 10 bis 40 Euro.</p>
+          <p>Sie verbinden es einmal per Bluetooth mit Ihrem Handy und schreiben in der kostenlosen App Meshcore. Das fühlt sich an wie WhatsApp. Das Gerät hat einen eigenen Akku und lässt sich auch mit einer Powerbank laden.</p>
+        </div>
+      </article>
+      <article class="baustein baustein-rechts">
+        <figure class="baustein-bild"><img src="img/repeater-1200.webp" srcset="img/repeater-1200.webp 1200w, img/repeater.webp 2400w" sizes="(min-width: 900px) 50vw, 100vw" alt="Ein weißer Repeater mit kleinem Solarmodul und Antenne am Geländer eines Hochhausdachs, dahinter eine Kleinstadt und am Horizont die Frankfurter Skyline." loading="lazy" width="2400" height="1610"><figcaption>Szene mit KI erstellt</figcaption></figure>
+        <div class="baustein-text">
+          <h3>Die Vermittler: Repeater auf hohen Dächern</h3>
+          <p>Repeater sind kleine Funkstationen mit Solarmodul und Akku. Sie hängen möglichst hoch, empfangen die Nachrichten der Funkgeräte und geben sie weiter. Je höher und freier ein Repeater steht, desto weiter reicht er.</p>
+          <p>Die Repeater in Heusenstamm sind mit Stationen in der ganzen Region verbunden, unter anderem auf dem Großen Feldberg und auf dem Offenbacher Rathaus. Auch wenn einzelne Stationen ausfallen, findet die Nachricht ihren Weg.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="raster raster-2" id="kanaele">
+      <h3 class="titel titel-klein">Drei Arten, Nachrichten zu schreiben</h3>
+      <dl class="tabelle">
+        <div><dt>Öffentlicher Kanal #heusenstamm</dt><dd>Wie ein schwarzes Brett für die ganze Stadt. Alle können lesen und schreiben, ideal für Warnungen und Hilferufe.</dd></div>
+        <div><dt>Private Kanäle</dt><dd>Verschlüsselte Gruppen, zum Beispiel für die Familie, den Verein oder die Feuerwehr. Nur wer den Schlüssel hat, liest mit.</dd></div>
+        <div><dt>Direktnachrichten</dt><dd>Von Person zu Person, Ende zu Ende verschlüsselt. Niemand sonst im Netz kann sie lesen.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- Loslegen -->
+<section class="abschnitt abschnitt-grau" id="loslegen">
+  <div class="wrap raster">
+    <div>
+      <h2 class="titel">Loslegen</h2>
+      <p class="unter">Am besten jetzt einrichten, nicht erst im Notfall.</p>
+    </div>
+    <div class="text">
+      <dl class="tabelle tabelle-schritte">
+        <div><dt>Funkgerät besorgen</dt><dd>Empfohlen sind die <a href="https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-Meshtastic-p-5913.html" rel="noopener" target="_blank">SenseCAP Card Tracker T1000&#8209;E</a> oder der <a href="https://www.seeedstudio.com/Violet-Wio-Tracker-L1-Pro-for-Meshtastic-p-6926.html" rel="noopener" target="_blank">Wio Tracker L1 Pro</a>. Beide gibt es für wenig Geld bei Seeed Studio.</dd></div>
+        <div><dt>Meshcore aufspielen</dt><dd>Mit dem <a href="https://flasher.meshcore.io/" rel="noopener" target="_blank">Meshcore Flasher</a> direkt im Browser. Eine bebilderte <a href="https://hansemesh.de/anleitungen/t1000-e/" rel="noopener" target="_blank">Anleitung für den T1000&#8209;E</a> gibt es bei HanseMESH. Wir helfen auch gern persönlich.</dd></div>
+        <div><dt>App installieren</dt><dd>Meshcore für <a href="https://apps.apple.com/de/app/meshcore/id6742354151" rel="noopener" target="_blank">iPhone</a> oder <a href="https://play.google.com/store/apps/details?id=com.liamcottle.meshcore.android" rel="noopener" target="_blank">Android</a>, dann das Funkgerät per Bluetooth verbinden.</dd></div>
+        <div><dt>Für Deutschland einstellen</dt><dd>Frequenz und Region nach den <a href="https://hansemesh.de/anleitungen/einstellungen-deutschland/" rel="noopener" target="_blank">Einstellungen für Deutschland</a> wählen.</dd></div>
+        <div><dt>Kanal #heusenstamm beitreten</dt><dd>Und einmal „Hallo“ schreiben. Wenn jemand antwortet, sind Sie im Netz.</dd></div>
+      </dl>
+      <p class="hinweis">Mehr Technik, Links und den Vergleich mit Meshtastic finden Sie auf der Seite <a href="technik.html">Technik</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Standorte -->
+<section class="abschnitt" id="standorte">
+  <div class="wrap">
+    <div class="raster">
+      <h2 class="titel">Repeater in Heusenstamm</h2>
+      <div class="text">
+        <p class="gross">Die Repeater sind das Rückgrat des Netzes. Diese Stationen laufen bereits:</p>
+        <dl class="tabelle tabelle-standorte">
+          <div><dt>Heusenstamm Nord, Campus Hochhaus</dt><dd><span class="kennung">DE-HE-OF VFDB Z05 #10</span>seit Oktober 2026, versorgt große Teile von Heusenstamm</dd></div>
+          <div><dt>Heusenstamm Ostend, Schlosshotel</dt><dd><span class="kennung">DE-HE-OF VFDB Z05 #5</span>seit November 2026</dd></div>
+          <div><dt>Rembrücken, Marienweg</dt><dd><span class="kennung">DE-HE-OF VFDB Z05 #6</span>seit November 2026</dd></div>
+          <div><dt>Weitere Repeater in Heusenstamm</dt><dd><span class="kennung">DE-HE-OF-LOLLISOFT</span><span class="kennung">DE-HE-OF HEUSENSTAMM</span></dd></div>
+        </dl>
+        <p class="hinweis">Alle Repeater unseres Partners VFDB finden Sie in der <a href="https://z05.vfdb.org/meshcore-repeater/" rel="noopener" target="_blank">Übersicht des Ortsverbands Z05</a>, aktuelle Daten im <a href="https://meshcore-analyzer.eu/" rel="noopener" target="_blank">Meshcore Analyzer</a>.</p>
+      </div>
+    </div>
+    <div class="fotos">
+      <figure><img src="img/repeater-dach-800.webp" srcset="img/repeater-dach-800.webp 800w, img/repeater-dach.webp 1400w" sizes="(min-width: 900px) 30vw, 100vw" alt="Repeater mit Solarmodul an einem Mast auf einem roten Ziegeldach" loading="lazy" width="1400" height="1771"><figcaption>Repeater SenseCAP P1 auf einem Ziegeldach</figcaption></figure>
+      <figure><img src="img/news-rembruecken-800.webp" srcset="img/news-rembruecken-800.webp 800w, img/news-rembruecken.webp 1400w" sizes="(min-width: 900px) 40vw, 100vw" alt="Drei Männer mit erhobenem Daumen auf einem Dach neben dem neuen Repeater" loading="lazy" width="1400" height="787"><figcaption>Inbetriebnahme in Rembrücken: Patrick Niebeling, Stephan Rensch, Frank Orlowski</figcaption></figure>
+      <figure><img src="img/repeater-ausblick-800.webp" srcset="img/repeater-ausblick-800.webp 800w, img/repeater-ausblick.webp 1280w" sizes="(min-width: 900px) 30vw, 100vw" alt="Repeater mit Antenne an einem Geländer hoch über Wald und See" loading="lazy" width="1280" height="960"><figcaption>Je höher, desto weiter reicht das Signal</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Mitmachen -->
+<section class="abschnitt abschnitt-dunkel" id="mitmachen">
+  <div class="wrap raster">
+    <div>
+      <h2 class="titel">Mitmachen</h2>
+      <p class="unter">Noch sind wir ein ganz kleiner Kreis. Jede Hilfe macht das Netz dichter.</p>
+    </div>
+    <div class="text">
+      <dl class="tabelle">
+        <div><dt>Dachfläche zur Verfügung stellen</dt><dd>Wir suchen hohe Gebäude mit freiem Blick nach Süden. Ein Repeater wiegt nur etwa 600 Gramm, wird an Geländer oder Masten geklemmt und braucht keinen Stromanschluss. Die Kosten trägt die IG HeusenMESH.</dd></div>
+        <div><dt>Kontakt zu Eigentümern herstellen</dt><dd>Gut geeignet wären zum Beispiel die Hochhäuser Berliner Straße 2, Frankfurter Weg 21, Hegelstraße 2 (Alte Linde), Landgrabenweg 4 (Ostend), Dietzenbacher Straße 1 (Waldesruh), Feldbergstraße 10 und 16 sowie Lerchenstraße 4, 6, 8 und 10. Mit zwei Hausverwaltungen sind wir schon im Gespräch.</dd></div>
+        <div><dt>Hardware spenden</dt><dd>Funkgeräte, Solarmodule, Akkus oder Montagematerial helfen uns beim Ausbau.</dd></div>
+        <div><dt>Selbst mitfunken</dt><dd>Ein eigenes Funkgerät einrichten und im Kanal #heusenstamm mitlesen. Das ist schon ein Beitrag.</dd></div>
+      </dl>
+      <div class="kontakt">
+        <a class="btn btn-orange" href="#" data-mail>E-Mail an Frank Orlowski</a>
+        <p class="kontakt-adresse" data-mail-text>frank (at) beachmail.de</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Aktuelles -->
+<section class="abschnitt" id="aktuelles">
+  <div class="wrap raster">
+    <h2 class="titel">Aktuelles</h2>
+    <ol class="news">
+      <li>
+        <time datetime="2026-11-21">21.11.2026</time>
+        <div><h3>Repeater am Schlosshotel</h3><p>Danke an Robert Baake vom Schlosshotel Heusenstamm für den neuen Standort. Statt auf dem Dach hängt der Repeater eine Etage tiefer auf der Terrasse, damit er sicher im Bereich des Blitzschutzes bleibt.</p></div>
+        <img src="img/news-schlosshotel-800.webp" alt="Repeater mit Solarmodul an einem Rohr vor blauem Himmel" loading="lazy" width="800" height="449">
+      </li>
+      <li>
+        <time datetime="2026-11-08">08.11.2026</time>
+        <div><h3>Rembrücken ist im Netz</h3><p>Stephan Rensch hat uns einen Standort im Marienweg angeboten. Seit 16:45 Uhr ist der Repeater <a href="https://meshcore-analyzer.eu/#node?id=59cf103c113f6975c589edaaa8c293f7d6c3483c4f20ec7380df8f2a3e498a1b" rel="noopener" target="_blank">DE-HE-OF VFDB Z05 #6</a> in Betrieb.</p></div>
+        <img src="img/news-rembruecken-800.webp" alt="Patrick Niebeling, Stephan Rensch und Frank Orlowski auf dem Dach" loading="lazy" width="800" height="450">
+      </li>
+      <li>
+        <time datetime="2026-11-03">03.11.2026</time>
+        <div><h3>Workshop: Kommunizieren ohne Internet</h3><p>Thomas vom VFDB e.&#8239;V. zeigt im Off-Grid Frequency Lab gemeinsam mit dem Künstler Yacin Boudalfa, wie Meshnetze funktionieren. Der Workshop für Nachwuchs fand am 07.11.2026 in Frankfurt statt.</p></div>
+        <img src="img/news-workshop-800.webp" alt="Grün gestalteter Workshopraum mit Tischen und Bildschirm" loading="lazy" width="800" height="449">
+      </li>
+      <li>
+        <time datetime="2026-10-28">28.10.2026</time>
+        <div><h3>Großer Repeater auf dem Campus Hochhaus</h3><p>Der Repeater <a href="https://meshcore-analyzer.eu/#node?id=9511adee616c7cb108dd2c854a1d307311503cedbb6a30b3a631e2ac77554754" rel="noopener" target="_blank">DE-HE-OF VFDB Z05 #10</a> versorgt jetzt große Teile von Heusenstamm und ist mit etwa 25 Repeatern im Rhein&#8209;Main&#8209;Gebiet verbunden.</p></div>
+        <img src="img/news-netz.webp" alt="Karte mit Funkverbindungen zwischen Repeatern rund um Frankfurt" loading="lazy" width="650" height="365">
+      </li>
+      <li>
+        <time datetime="2026-10-22">22.10.2026</time>
+        <div><h3>Dank an Allegron</h3><p>Die <a href="https://www.allegron.de/" rel="noopener" target="_blank">Firma Allegron</a> stellt uns Dachfläche auf dem <a href="https://campusheusenstamm.de/" rel="noopener" target="_blank">Campus Heusenstamm</a> zur Verfügung, wohl der beste Standort im Ort für eine Grundversorgung.</p></div>
+        <img src="img/news-abdeckung.webp" alt="Karte von Heusenstamm mit der berechneten Funkabdeckung" loading="lazy" width="464" height="261">
+      </li>
+      <li>
+        <time datetime="2026-10-08">08.10.2026</time>
+        <div><h3>Standort in Rembrücken gefunden</h3><p>Im Marienweg in Rembrücken ist ein Repeaterstandort gefunden. Feinplanung und Aufbau beginnen am 18.10.2026.</p></div>
+        <img src="img/news-planung-800.webp" alt="Gezeichnete Darstellung eines Wohnhauses mit Repeater und Solarmodul am Mast" loading="lazy" width="800" height="449">
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Über uns -->
+<section class="abschnitt abschnitt-grau" id="ueber-uns">
+  <div class="wrap">
+    <div class="raster">
+      <h2 class="titel">Über uns</h2>
+      <p class="gross einleitung">HeusenMESH ist eine Interessengemeinschaft aus Heusenstamm und Rembrücken. Wir bauen und betreiben das Netz ehrenamtlich, öffentlich und ohne kommerzielle Interessen.</p>
+    </div>
+    <div class="team">
+      <figure><img src="img/team-frank.webp" alt="Frank Orlowski" loading="lazy" width="640" height="640"><figcaption><strong>Frank Orlowski</strong> Koordinator. Seit 2009 in Heusenstamm, wohnt im Ostend. Beruflich in der Internetinfrastruktur, privat Familienvater, Camper und Funkamateur.</figcaption></figure>
+      <figure><img src="img/team-patrick.webp" alt="Patrick Niebeling" loading="lazy" width="640" height="640"><figcaption><strong>Patrick Niebeling</strong> Experte für IT aus Rembrücken. Hauptberuflich im öffentlichen Dienst, ehrenamtlich bei der Freiwilligen Feuerwehr Rembrücken.</figcaption></figure>
+      <figure><img src="img/team-bernhard.webp" alt="Bernhard Krönung" loading="lazy" width="640" height="640"><figcaption><strong>Bernhard Krönung</strong> Experte für Internet und Meshcore, ehrenamtlicher Geschäftsführer der <a href="https://www.zeitsprung.org/" rel="noopener" target="_blank">ZEITSPRUNG gGmbH</a>.</figcaption></figure>
+    </div>
+    <div class="raster raster-2">
+      <h3 class="titel titel-klein">Mit Unterstützung von</h3>
+      <div class="partner">
+        <div class="partner-eintrag">
+          <img src="img/vfdb.png" alt="Logo VFDB" width="42" height="93" loading="lazy">
+          <p><a href="https://z05.vfdb.org/" rel="noopener" target="_blank">VFDB e.&#8239;V., Ortsverband Frankfurt Z05</a>, dem Verein der Funkamateure in Telekommunikation und Post. Gegründet 1950, einer der größten Vereine für Amateurfunk. Der Ortsverband betreibt einen wichtigen Teil der regionalen Funkinfrastruktur.</p>
+        </div>
+        <div class="partner-eintrag">
+          <p><a href="https://www.zeitsprung.org/" rel="noopener" target="_blank">ZEITSPRUNG gGmbH</a>, gegründet 1998, rund 160 Mitglieder. Gemeinsam mit drei weiteren hessischen Netzwerken unterstützt ZEITSPRUNG die Digitalisierungsstrategie des Landes Hessen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fragen -->
+<section class="abschnitt" id="fragen">
+  <div class="wrap raster">
+    <h2 class="titel">Häufige Fragen</h2>
+    <div class="faq">
+      <details open><summary>Ersetzt HeusenMESH den Notruf 112?</summary><p>Nein. Solange Telefon oder Handy funktionieren, wählen Sie im Notfall immer 112. HeusenMESH ist für den Fall gedacht, dass diese Wege ausfallen. Dann können Sie Nachbarn, Familie und Helfern schreiben, wo Sie sind und was Sie brauchen.</p></details>
+      <details><summary>Brauche ich eine Funklizenz?</summary><p>Nein. Meshcore funkt im freien Frequenzbereich um 868&nbsp;MHz, den jeder ohne Anmeldung und ohne Gebühren nutzen darf.</p></details>
+      <details><summary>Was kostet das?</summary><p>Nur das Funkgerät, einmalig etwa 10 bis 40 Euro. App und Netz sind kostenlos. Die Repeater bezahlt die IG HeusenMESH.</p></details>
+      <details><summary>Brauche ich Technikwissen?</summary><p>Nein. Das Gerät wird einmal eingerichtet, danach schreiben Sie wie in jedem Messenger. Wenn es hakt, helfen wir gern.</p></details>
+      <details><summary>Kann jemand meine Nachrichten mitlesen?</summary><p>Im öffentlichen Kanal #heusenstamm ja, er ist wie ein schwarzes Brett. Private Kanäle sind verschlüsselt, Direktnachrichten sogar Ende zu Ende. Die kann niemand sonst im Netz lesen.</p></details>
+      <details><summary>Was ist, wenn bei mir zu Hause der Strom ausfällt?</summary><p>Das Funkgerät hat einen eigenen Akku und lässt sich, wie das Handy, mit einer Powerbank laden. Die Repeater versorgen sich ohnehin mit Solarmodul und Akku selbst.</p></details>
+      <details><summary>Wie weit kommt eine Nachricht?</summary><p>Jeder Repeater reicht sie weiter. Heusenstamm ist schon heute mit rund 25 Repeatern im Rhein&#8209;Main&#8209;Gebiet verbunden. Über diese Kette erreichen Nachrichten Menschen in der ganzen Region und darüber hinaus.</p></details>
+      <details><summary>Warum Meshcore und nicht Meshtastic?</summary><p>Meshcore ist ein reines Funknetz ohne Abhängigkeit vom Internet und bleibt auch mit vielen Teilnehmern ruhig und zuverlässig. Den ausführlichen Vergleich lesen Sie auf der Seite <a href="technik.html#vergleich">Technik</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Andere Orte -->
+<section class="abschnitt abschnitt-grau" id="beispiele">
+  <div class="wrap">
+    <div class="raster">
+      <h2 class="titel">Andere Orte machen es schon</h2>
+      <ul class="linkliste">
+        <li><a href="https://www.sauerlandkurier.de/kreis-olpe/funkamateure-bauen-meshcore-netz-im-kreis-olpe-auf-ohne-internet-und-mobilfunk-94474602.html" rel="noopener" target="_blank"><strong>Kreis Olpe</strong> Funkamateure bauen ein Netz mit Meshcore, ohne Internet und Mobilfunk</a></li>
+        <li><a href="https://www.eschweiler.de/aktuelles/news/krisensichere-kommunikation-neuer-notfunk-knotenpunkt-auf-dem-rathausdach/" rel="noopener" target="_blank"><strong>Eschweiler</strong> Ein Knotenpunkt für Notfunk auf dem Rathausdach</a></li>
+        <li><a href="https://www.landkreis-badkissingen.de/wirtschaft/digitalisierung/kommunikationsnetze/index.html" rel="noopener" target="_blank"><strong>Landkreis Bad Kissingen</strong> Notkommunikationsnetz für Krisen und Katastrophen</a></li>
+        <li><a href="https://reewaale.net/" rel="noopener" target="_blank"><strong>Darmstadt</strong> Reewaale, Meshcore an der TU Darmstadt</a></li>
+        <li><a href="https://mesh-sn.de/start" rel="noopener" target="_blank"><strong>Sachsen</strong> Funkkommunikation ohne Internet</a></li>
+        <li><span><strong>Velbert</strong> Funker, Feuerwehr und THW rüsten die Stadt für den Blackout</span></li>
+      </ul>
+    </div>
+    <div class="raster raster-2">
+      <h3 class="titel titel-klein">Videos zum Einstieg</h3>
+      <ul class="videos">
+        <li><a href="https://www.youtube.com/watch?v=O8gSUyWwao8" rel="noopener" target="_blank"><img src="img/videos/O8gSUyWwao8.jpg" alt="" loading="lazy" width="480" height="360"><span>MeshCore: So kommuniziert ihr auch beim Blackout <em>heise &amp; c’t</em></span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=-2v_AB03U_s" rel="noopener" target="_blank"><img src="img/videos/-2v_AB03U_s.jpg" alt="" loading="lazy" width="480" height="360"><span>MeshCore, ein dezentrales Chatnetz auf Basis von LoRa <em>Hoerlis Tutorials</em></span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=ELUd5WPAznQ" rel="noopener" target="_blank"><img src="img/videos/ELUd5WPAznQ.jpg" alt="" loading="lazy" width="480" height="360"><span>Mein Einstieg in Meshcore <em>Saschas Hobbywelt</em></span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=DxFpqVCqltE" rel="noopener" target="_blank"><img src="img/videos/DxFpqVCqltE.jpg" alt="" loading="lazy" width="480" height="360"><span>Meshtastic oder MeshCore? <em>Bildungskanal der Technik</em></span></a></li>
+      </ul>
+      <p class="hinweis videos-hinweis">Die Links führen zu YouTube.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss-in">
+    <img src="img/logo-weiss.svg" alt="HeusenMESH" width="200" height="33" loading="lazy">
+    <p>Interessengemeinschaft HeusenMESH<br>Notfunk für Heusenstamm und Rembrücken</p>
+    <nav class="fuss-nav" aria-label="Fußnavigation">
+      <a href="technik.html">Technik</a>
+      <a href="#mitmachen">Kontakt</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="impressum.html#datenschutz">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/hero.js" defer></script>
+</body>
+</html>
