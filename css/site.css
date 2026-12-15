@@ -94,7 +94,6 @@ p, dd, li { hyphens: manual; text-wrap: pretty; }
 .step-lage { font-size: 15px; font-weight: 650; color: #FF8A45; letter-spacing: .01em; }
 .hero [data-step].is-aktiv { opacity: 1; transform: none; }
 .hero .hero-intro:not(.is-aktiv) { opacity: 0; transform: translateY(-14px); }
-.hero-note { position: absolute; z-index: 3; right: 12px; bottom: 8px; color: rgba(255,255,255,.7); font-size: 12px; }
 
 /* Sprechblasen der Geschichte: Position setzt hero.js an die Stelle im Bild */
 .hero-bubble { position: absolute; z-index: 2; left: 0; top: 0; width: min(300px, 74vw); padding: 12px 14px 10px; border-radius: 14px 14px 14px 3px;
@@ -114,7 +113,6 @@ p, dd, li { hyphens: manual; text-wrap: pretty; }
   .hero-lead { font-size: 21px; margin-top: 20px; }
   .hero-steps li { font-size: 24px; }
   .step-lage { font-size: 16px; }
-  .hero-note { right: 20px; bottom: 14px; font-size: 13px; }
   .hero-bubble { width: 330px; padding: 14px 16px 12px; }
   .bubble-text { font-size: 16px; }
 }
@@ -164,14 +162,13 @@ dd { color: var(--text-2); }
 .band { display: grid; }
 .band-dunkel { background: var(--navy); color: var(--weiss); }
 .band-bild { position: relative; }
-.band-bild img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 10; }
-.band-bild figcaption, .baustein figcaption { position: absolute; right: 10px; bottom: 8px; font-size: 12px; color: rgba(255,255,255,.75); }
+.band-bild img { display: block; width: 100%; height: auto; object-fit: cover; aspect-ratio: 16 / 10; }
 .band-text { display: grid; gap: 18px; align-content: center; padding: 56px var(--rand); container-type: inline-size; }
 .band-text .titel { color: var(--weiss); }
 .band-text p { color: var(--text-hell); max-width: 34em; }
 @media (min-width: 900px) {
   .band { grid-template-columns: 55fr 45fr; min-height: 640px; }
-  .band-bild img { aspect-ratio: auto; position: absolute; inset: 0; }
+  .band-bild img { aspect-ratio: auto; position: absolute; inset: 0; height: 100%; }
   .band-text { padding: 80px clamp(40px, 5vw, 96px); }
   .band-text .titel { font-size: min(46px, 8.6cqi); }
 }
@@ -193,7 +190,7 @@ dd { color: var(--text-2); }
 .bausteine { display: grid; gap: 56px; margin-top: 64px; }
 .baustein { display: grid; gap: 22px; container-type: inline-size; }
 .baustein-bild { position: relative; }
-.baustein img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.baustein img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .baustein-text { display: grid; gap: 14px; align-content: center; }
 .baustein h3 { font-size: 28px; color: var(--navy); }
 .baustein p { color: var(--text-2); }
@@ -206,7 +203,8 @@ dd { color: var(--text-2); }
 
 /* Fotos Standorte */
 .fotos { display: grid; gap: 20px; margin-top: 56px; }
-.fotos img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+.fotos figure { min-width: 0; }
+.fotos img { display: block; width: 100%; height: auto; object-fit: cover; aspect-ratio: 4 / 3; }
 .fotos figcaption { margin-top: 10px; font-size: 15px; color: var(--text-2); }
 @media (min-width: 900px) {
   .fotos { grid-template-columns: 3fr 4fr 3fr; gap: 24px; margin-top: 80px; }
