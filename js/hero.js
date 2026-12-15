@@ -17,7 +17,7 @@
   const portraitMQ = matchMedia('(max-aspect-ratio: 11/10), (max-width: 759px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const touch = matchMedia('(pointer: coarse)').matches;
-  const STEP = touch ? 3 : 1, MEM = 180e6;            // Touch: jedes 3. Bild (die Bildfolge läuft nur im letzten Viertel)
+  const STEP = touch ? 3 : 1, MEM = 130e6;          // Safari begrenzt Canvas-Speicher, deutlich darunter bleiben            // Touch: jedes 3. Bild (die Bildfolge läuft nur im letzten Viertel)
   const ORANGE = '232,89,12';
 
   const stage = hero.querySelector('.hero-stage');
@@ -61,10 +61,10 @@
     return [geo.dx + fx * geo.dw, geo.dy + p[1] * geo.dh];
   }
 
-  function prerender(img) {
+  function prerender(img, anzahl) {
     const iw = img.naturalWidth, ih = img.naturalHeight;
     let w = Math.min(iw, Math.ceil(fit(iw, ih).dw * dpr));
-    const maxPx = MEM / 4 / count();
+    const maxPx = anzahl ? 12e6 / 4 : MEM / 4 / count();
     if (w * (w * ih / iw) > maxPx) w = Math.floor(Math.sqrt(maxPx * iw / ih));
     const c = document.createElement('canvas');
     c.width = w; c.height = Math.round(w * ih / iw);
@@ -75,7 +75,12 @@
   let frames = [], loadToken = 0, skyColor = '#3A4552', still = null;
   function loadStill() {
     still = null; const m = mode, img = new Image();
-    img.onload = async () => { try { await img.decode(); } catch (e) {} if (m === mode) { still = img; dirty = true; } };
+    img.onload = async () => {
+      try { await img.decode(); } catch (e) {}
+      if (m !== mode) return;
+      if (touch) { if (!cw) resize(); still = prerender(img, 1); } else still = img;   // Touch: einmal entpackt, kein Neu-Dekodieren beim Zeichnen
+      dirty = true;
+    };
     img.src = `frames/${m}/still.webp`;
   }
   function load() {
@@ -212,9 +217,16 @@
     poster.src = src(mode, reduced ? count() - 1 : 0);
     hero.classList.remove('is-ready'); load(); loadStill(); cw = 0; resize();
   });
-  window.__heroStats = () => { const f = frames.filter(Boolean); return { mode, touch, dpr, frames: f.length, of: count(), prog, mb: Math.round(f.reduce((a, x) => a + (x.getContext ? x.width * x.height * 4 : 0), 0) / 1e6) }; };
+  window.__heroStats = () => { const f = frames.filter(Boolean); return { mode, touch, dpr, frames: f.length, of: count(), prog, mb: Math.round([...f, still].reduce((a, x) => a + (x && x.getContext ? x.width * x.height * 4 : 0), 0) / 1e6) }; };
   window.__heroSet = v => { prog = v; dirty = true; };           // nur für Tests
   load(); loadStill(); resize(); requestAnimationFrame(render);
+  if (/[?&]debug/.test(location.search)) {           // Diagnose: ?debug an die Adresse hängen
+    const d = document.createElement('pre'); d.style.cssText = 'position:fixed;z-index:99;left:4px;top:80px;margin:0;padding:6px;font:11px/1.3 monospace;background:rgba(0,0,0,.75);color:#0f0;pointer-events:none;white-space:pre-wrap;max-width:96vw';
+    document.body.appendChild(d); const errs = []; addEventListener('error', e => errs.push(e.message));
+    let fr = 0, last = performance.now(), worst = 0;
+    const tick = t => { worst = Math.max(worst, t - last); last = t; fr++; requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+    setInterval(() => { d.textContent = JSON.stringify(__heroStats()) + `\nfps ${fr} worst ${worst | 0}ms y ${scrollY | 0} ih ${innerHeight} cw ${cw}x${ch}\n` + errs.slice(-3).join('\n'); fr = 0; worst = 0; }, 1000);
+  }
   if (reduced) { hero.classList.add('is-reduziert'); return; }
 
   const start = () => {
